@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020124-9644-BhuniaDamaseKhareSchurRadiusQuestion74",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ be an integer and let $A\\in M_n(\\mathbb{C})$. Write $\\|A\\|_{2\\to2}$ for its Euclidean operator norm, $w(A)=\\max_{\\|x\\|_2=1}|x^*Ax|$ for its numerical radius, and $(A^{\\circ m})_{ij}=(A_{ij})^m$ for its $m$th Schur power.\n\nProve that the two conditions\n$$\nw(A)=\\|A\\|_{2\\to2},\\qquad\nw(A^{\\circ m})=w(A)^m\\quad\\text{for every positive integer }m\n$$\nhold if and only if $A=0$ or there are an integer $1\\le k\\le n$, an $n\\times n$ permutation matrix $Q$, a $k\\times k$ unitary diagonal matrix $D$, a $k\\times k$ permutation matrix $P$, and a matrix $B\\in M_{n-k}(\\mathbb{C})$ with $\\|B\\|_{2\\to2}\\le 1$ such that\n$$\nQ^* A Q=\\|A\\|_{2\\to2}(DP\\oplus B).\n$$\nHere $Q^*$ denotes the conjugate transpose and $\\oplus$ denotes the block direct sum. For $k=n$, the complementary block is empty.",
+          "title": "Bhunia–Damase–Khare Question 7.4 on equality of numerical radii for Schur powers",
+          "value": "The classification replaces an infinite family of numerical-radius equalities by a block decomposition in the original coordinate basis up to a permutation."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$ 为整数，$A\\in M_n(\\mathbb{C})$。记 $\\|A\\|_{2\\to2}$ 为欧几里得算子范数，$w(A)=\\max_{\\|x\\|_2=1}|x^*Ax|$ 为数值半径，$(A^{\\circ m})_{ij}=(A_{ij})^m$ 为第 $m$ 次 Schur 幂，即逐项取幂。\n\n证明下列两个条件同时成立\n$$\nw(A)=\\|A\\|_{2\\to2},\\qquad\nw(A^{\\circ m})=w(A)^m\\quad\\text{对每个正整数 }m\n$$\n当且仅当 $A=0$，或存在整数 $1\\le k\\le n$、$n\\times n$ 置换矩阵 $Q$、$k\\times k$ 酉对角矩阵 $D$、$k\\times k$ 置换矩阵 $P$，以及满足 $\\|B\\|_{2\\to2}\\le 1$ 的矩阵 $B\\in M_{n-k}(\\mathbb{C})$，使得\n$$\nQ^* A Q=\\|A\\|_{2\\to2}(DP\\oplus B).\n$$\n其中 $Q^*$ 表示共轭转置，$\\oplus$ 表示块直和。当 $k=n$ 时，补块为空。",
+          "title": "Bhunia–Damase–Khare 第 7.4 问：Schur 幂的数值半径等式",
+          "value": "该刻画把无穷多个数值半径等式化为原坐标基下经置换即可得到的块分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pintu Bhunia",
+          "Sujit Sakharam Damase",
+          "Apoorva Khare"
+        ],
+        "locator": "§7, Question 7.4, printed p. 19 (PDF p. 19). The paragraph immediately after Theorem 7.5 on p. 20 asks whether its construction is exhaustive.",
+        "path": "README.md",
+        "prior_credit": "Bhunia, Damase and Khare give the sufficient construction in Theorem 7.5(1)–(2) and prove the converse in rank one in Theorem 7.5(3). The fixed TrureTuring declaration proves the equivalence in every dimension n ≥ 2 by relating both sides to the same single-exponent criterion.",
+        "revision": "cb72775317e7eed11805945742a7a065194bee41",
+        "sha256": "baa01dd4da34732fae725dac7f586827b6a5d1ac4bfebb20c4a20e473d40be5f"
+      },
+      "state": "preparing",
+      "target_digest": "5ca29223d14eb9d5aa48ad0fa3015d867f188f152fe4ab1f3ab75995808ef2b7"
+    }
+  }
 }
