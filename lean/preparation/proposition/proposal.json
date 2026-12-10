@@ -1,0 +1,155 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and let $A\\in M_n(\\mathbb{C})$.",
+      "id": "domain",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n → ∀ (A : Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\|A\\|_{2\\to2}$ for its Euclidean operator norm",
+      "id": "operator-norm",
+      "lean_fragment": "open scoped Matrix.Norms.L2Operator InnerProductSpace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$w(A)=\\max_{\\|x\\|_2=1}|x^*Ax|$ for its numerical radius",
+      "id": "numerical-radius",
+      "lean_fragment": "private noncomputable def BhuniaSchurRadius74.quadratic {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) (x : EuclideanSpace ℂ ι) : ℂ :=\n  ⟪x, (toEuclideanCLM (n := ι) (𝕜 := ℂ) A) x⟫_ℂ\n\n/-- The numerical radius on the Euclidean unit sphere. -/\nnoncomputable def BhuniaSchurRadius74.numericalRadius {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) : ℝ :=\n  ⨆ x : Metric.sphere (0 : EuclideanSpace ℂ ι) 1, ‖BhuniaSchurRadius74.quadratic A x‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(A^{\\circ m})_{ij}=(A_{ij})^m$ for its $m$th Schur power.",
+      "id": "schur-power",
+      "lean_fragment": "noncomputable def BhuniaSchurRadius74.schurPower {ι : Type*}\n    (A : Matrix ι ι ℂ) (m : ℕ) : Matrix ι ι ℂ :=\n  fun i j ↦ A i j ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "w(A)=\\|A\\|_{2\\to2},\\qquad",
+      "id": "norm-equality",
+      "lean_fragment": "BhuniaSchurRadius74.numericalRadius A = ‖A‖ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "w(A^{\\circ m})=w(A)^m\\quad\\text{for every positive integer }m",
+      "id": "positive-powers",
+      "lean_fragment": "∀ m : ℕ, 0 < m →\n        BhuniaSchurRadius74.numericalRadius (BhuniaSchurRadius74.schurPower A m) =\n          BhuniaSchurRadius74.numericalRadius A ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the two conditions\n$$\nw(A)=\\|A\\|_{2\\to2},\\qquad\nw(A^{\\circ m})=w(A)^m\\quad\\text{for every positive integer }m\n$$\nhold if and only if",
+      "id": "equivalence",
+      "lean_fragment": "(BhuniaSchurRadius74.numericalRadius A = ‖A‖ ∧\n      ∀ m : ℕ, 0 < m →\n        BhuniaSchurRadius74.numericalRadius (BhuniaSchurRadius74.schurPower A m) =\n          BhuniaSchurRadius74.numericalRadius A ^ m) ↔\n    (A = 0 ∨ BhuniaSchurRadius74.HasWeightedBlock A ‖A‖)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "hold if and only if $A=0$ or",
+      "id": "zero",
+      "lean_fragment": "(A = 0 ∨ BhuniaSchurRadius74.HasWeightedBlock A ‖A‖)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are an integer $1\\le k\\le n$",
+      "id": "block-size",
+      "lean_fragment": "∃ (k : ℕ) (_ : 0 < k) (_ : k ≤ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an $n\\times n$ permutation matrix $Q$",
+      "id": "coordinate-permutation",
+      "lean_fragment": "(q : Fin k ⊕ Fin (n - k) ≃ Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a $k\\times k$ unitary diagonal matrix $D$, a $k\\times k$ permutation matrix $P$",
+      "id": "weighted-permutation",
+      "lean_fragment": "(∀ i, ‖d i‖ = 1) ∧ ‖B‖ ≤ 1 ∧\n      Qᴴ * A * Q = (s : ℂ) • fromBlocks (diagonal d * σ.permMatrix ℂ) 0 0 B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a matrix $B\\in M_{n-k}(\\mathbb{C})$ with $\\|B\\|_{2\\to2}\\le 1$",
+      "id": "contraction",
+      "lean_fragment": "(d : Fin k → ℂ) (B : Matrix (Fin (n - k)) (Fin (n - k)) ℂ),\n    let Q : Matrix (Fin n) (Fin k ⊕ Fin (n - k)) ℂ := q.symm.toPEquiv.toMatrix\n    (∀ i, ‖d i‖ = 1) ∧ ‖B‖ ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q^* A Q=\\|A\\|_{2\\to2}(DP\\oplus B).\n$$\nHere $Q^*$ denotes the conjugate transpose and $\\oplus$ denotes the block direct sum.",
+      "id": "block-equality",
+      "lean_fragment": "Qᴴ * A * Q = (s : ℂ) • fromBlocks (diagonal d * σ.permMatrix ℂ) 0 0 B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k=n$, the complementary block is empty.",
+      "id": "empty-complement",
+      "lean_fragment": "(B : Matrix (Fin (n - k)) (Fin (n - k)) ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cb72775317e7eed11805945742a7a065194bee41",
+  "reading": {
+    "en": {
+      "contribution": "The registered statement preserves both numerical-radius conditions and gives the proposed permutation-similar weighted-permutation block form, including the zero case and the empty complementary block.",
+      "credit": "Bhunia, Damase and Khare posed Question 7.4. Their Theorem 7.5 supplies the construction and a rank-one converse. The fixed TrureTuring declaration is credited for the all-dimensional formal equivalence.",
+      "motivation": "Question 7.4 asks whether the equality of numerical radius and Euclidean operator norm, together with multiplicativity on every positive Schur power, has an exhaustive matrix classification.",
+      "statement": "Let $n\\ge 2$ be an integer and let $A\\in M_n(\\mathbb{C})$. Write $\\|A\\|_{2\\to2}$ for its Euclidean operator norm, $w(A)=\\max_{\\|x\\|_2=1}|x^*Ax|$ for its numerical radius, and $(A^{\\circ m})_{ij}=(A_{ij})^m$ for its $m$th Schur power.\n\nProve that the two conditions\n$$\nw(A)=\\|A\\|_{2\\to2},\\qquad\nw(A^{\\circ m})=w(A)^m\\quad\\text{for every positive integer }m\n$$\nhold if and only if $A=0$ or there are an integer $1\\le k\\le n$, an $n\\times n$ permutation matrix $Q$, a $k\\times k$ unitary diagonal matrix $D$, a $k\\times k$ permutation matrix $P$, and a matrix $B\\in M_{n-k}(\\mathbb{C})$ with $\\|B\\|_{2\\to2}\\le 1$ such that\n$$\nQ^* A Q=\\|A\\|_{2\\to2}(DP\\oplus B).\n$$\nHere $Q^*$ denotes the conjugate transpose and $\\oplus$ denotes the block direct sum. For $k=n$, the complementary block is empty.",
+      "title": "Bhunia–Damase–Khare Question 7.4 on equality of numerical radii for Schur powers"
+    },
+    "zh": {
+      "contribution": "登记的题面保留两个数值半径条件，并给出置换相似的带权置换块分解，同时包含零矩阵情形和为空的补块边界。",
+      "credit": "Bhunia、Damase 与 Khare 提出第 7.4 问。其定理 7.5 给出构造及秩一逆命题。固定的 TrureTuring 声明负责所有维数的形式化等价证明。",
+      "motivation": "第 7.4 问询问数值半径等于欧几里得算子范数并且对每个正 Schur 幂可乘时，是否存在穷尽性的矩阵刻画。",
+      "statement": "设 $n\\ge 2$ 为整数，$A\\in M_n(\\mathbb{C})$。记 $\\|A\\|_{2\\to2}$ 为欧几里得算子范数，$w(A)=\\max_{\\|x\\|_2=1}|x^*Ax|$ 为数值半径，$(A^{\\circ m})_{ij}=(A_{ij})^m$ 为第 $m$ 次 Schur 幂，即逐项取幂。\n\n证明下列两个条件同时成立\n$$\nw(A)=\\|A\\|_{2\\to2},\\qquad\nw(A^{\\circ m})=w(A)^m\\quad\\text{对每个正整数 }m\n$$\n当且仅当 $A=0$，或存在整数 $1\\le k\\le n$、$n\\times n$ 置换矩阵 $Q$、$k\\times k$ 酉对角矩阵 $D$、$k\\times k$ 置换矩阵 $P$，以及满足 $\\|B\\|_{2\\to2}\\le 1$ 的矩阵 $B\\in M_{n-k}(\\mathbb{C})$，使得\n$$\nQ^* A Q=\\|A\\|_{2\\to2}(DP\\oplus B).\n$$\n其中 $Q^*$ 表示共轭转置，$\\oplus$ 表示块直和。当 $k=n$ 时，补块为空。",
+      "title": "Bhunia–Damase–Khare 第 7.4 问：Schur 幂的数值半径等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020124-9644-BhuniaDamaseKhareSchurRadiusQuestion74",
+  "review_scope": {
+    "boundary_cases": "Zero A has radius and norm zero and every positive Schur power is zero. The permitted k values include 1 and n. At k=n the zero-dimensional contraction contributes no entries, and the block equation becomes the full weighted-permutation equality.",
+    "correspondence": {
+      "conclusion": "Lean’s ↔ relates the full conjunction of conditions to the zero-or-block disjunction. The block equality is scaled by the Euclidean norm of A and is written after one permutation of both coordinate indices. The leading block is a diagonal unitary times a permutation, and the complementary block may have dimension zero.",
+      "correspondence": "Identify Fin k ⊕ Fin (n−k) with the ordered n block positions. The q-induced matrix Q takes eⱼ to e_q(j), so Qᴴ*A*Q has entries A[q(i),q(j)]. The two zero arguments of fromBlocks give exactly the off-diagonal zeros in DP⊕B. The ℂ cast of the nonnegative real ‖A‖ has the same scalar action.",
+      "definitions": "In the Fin n coordinates, the L2 operator norm agrees with the paper’s spectral norm. The continuous quadratic modulus on the compact nonempty Euclidean unit sphere attains its supremum, identifying the paper’s supremum, the README’s maximum and Lean’s iSup. The two Schur powers agree entry by entry.",
+      "hypotheses": "The antecedent 2≤n on natural dimensions represents exactly the permitted integers. A ranges over every matrix on Fin n with entries in ℂ. Each positive integer m corresponds to exactly one m : ℕ with 0<m, and the block witnesses are subject to 0<k≤n, unit-modulus weights and the Euclidean contraction bound.",
+      "reviewer": "site-review-09CVbhG4BM7EpRFcgnXtWQAzpItl4ORJy3pjx4XFdcY",
+      "scope": "Theorem 7.5 proves block sufficiency and rank-one necessity. TrureTuring’s pinned result supplies the unrestricted necessity and an intermediate fixed-exponent criterion. Solution.lean composes the two equivalences with m₀=3 for every n≥2 and complex A, proving the full frozen iff.",
+      "source_statement": "Question 7.4 on p. 19 quantifies n≥2 and A∈Mₙ(ℂ) and asks for all A satisfying the radius–norm equality and the Schur-power equalities at every positive integer. Theorem 7.5(1)(a)–(c) and (2) give the sufficient family used in the frozen README, and the paragraph after the theorem asks whether the family exhausts the solutions."
+    },
+    "dependencies": "The correspondence uses finite-dimensional Euclidean compactness and the coordinate formulas for the matrix action, Schur powers, permutation matrices and block sums. The proof citation is OmegaMath.BhuniaSchurRadius.result at 127a4c4469f9961df7d842b65d95551a569210a7, with its two equivalences composed at exponent 3.",
+    "domains": "For n≥2 the original matrix is an operator on ℂⁿ and the radius ranges over its Euclidean unit sphere. The scalar matrix entries and weights are complex. Radii and norm bounds are real. The sizes k and n−k and all guarded exponents are natural, and the block index equivalence identifies two finite sets of cardinality n.",
+    "nonvacuity": "For every n≥2 a coordinate unit vector lies on the radius sphere. Identity matrices satisfy both equality conditions and give k=n. The rank-one projection onto (e₀+e₁)/√2 satisfies the first condition and fails the power condition at m=2.",
+    "preparer": "site-publication-cb72775317e7eed11805945742a7a065194bee41",
+    "reviewer": "site-review-09CVbhG4BM7EpRFcgnXtWQAzpItl4ORJy3pjx4XFdcY",
+    "source_sha256": "baa01dd4da34732fae725dac7f586827b6a5d1ac4bfebb20c4a20e473d40be5f",
+    "target_digest": "5ca29223d14eb9d5aa48ad0fa3015d867f188f152fe4ab1f3ab75995808ef2b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pintu Bhunia",
+      "Sujit Sakharam Damase",
+      "Apoorva Khare"
+    ],
+    "locator": "§7, Question 7.4, printed p. 19 (PDF p. 19). The paragraph immediately after Theorem 7.5 on p. 20 asks whether its construction is exhaustive.",
+    "path": "README.md",
+    "prior_credit": "Bhunia, Damase and Khare give the sufficient construction in Theorem 7.5(1)–(2) and prove the converse in rank one in Theorem 7.5(3). The fixed TrureTuring declaration proves the equivalence in every dimension n ≥ 2 by relating both sides to the same single-exponent criterion.",
+    "revision": "cb72775317e7eed11805945742a7a065194bee41",
+    "sha256": "baa01dd4da34732fae725dac7f586827b6a5d1ac4bfebb20c4a20e473d40be5f"
+  },
+  "source_digest": "baa01dd4da34732fae725dac7f586827b6a5d1ac4bfebb20c4a20e473d40be5f",
+  "sources": {
+    "README.md": {
+      "sha256": "baa01dd4da34732fae725dac7f586827b6a5d1ac4bfebb20c4a20e473d40be5f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix WithLp\nopen scoped Matrix.Norms.L2Operator InnerProductSpace\n\n/- The definitions are adapted from TrureTuring's BhuniaSchurRadius.lean\n   at 127a4c4469f9961df7d842b65d95551a569210a7. -/\n\n/-- The entrywise power of a complex matrix. -/\nnoncomputable def BhuniaSchurRadius74.schurPower {ι : Type*}\n    (A : Matrix ι ι ℂ) (m : ℕ) : Matrix ι ι ℂ :=\n  fun i j ↦ A i j ^ m\n\nprivate noncomputable def BhuniaSchurRadius74.quadratic {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) (x : EuclideanSpace ℂ ι) : ℂ :=\n  ⟪x, (toEuclideanCLM (n := ι) (𝕜 := ℂ) A) x⟫_ℂ\n\n/-- The numerical radius on the Euclidean unit sphere. -/\nnoncomputable def BhuniaSchurRadius74.numericalRadius {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) : ℝ :=\n  ⨆ x : Metric.sphere (0 : EuclideanSpace ℂ ι) 1, ‖BhuniaSchurRadius74.quadratic A x‖\n\n/-- The coordinate equivalence sends the two block index sets to the original indices. -/\ndef BhuniaSchurRadius74.HasWeightedBlock {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)\n    (s : ℝ) : Prop :=\n  ∃ (k : ℕ) (_ : 0 < k) (_ : k ≤ n)\n    (q : Fin k ⊕ Fin (n - k) ≃ Fin n) (σ : Equiv.Perm (Fin k))\n    (d : Fin k → ℂ) (B : Matrix (Fin (n - k)) (Fin (n - k)) ℂ),\n    let Q : Matrix (Fin n) (Fin k ⊕ Fin (n - k)) ℂ := q.symm.toPEquiv.toMatrix\n    (∀ i, ‖d i‖ = 1) ∧ ‖B‖ ≤ 1 ∧\n      Qᴴ * A * Q = (s : ℂ) • fromBlocks (diagonal d * σ.permMatrix ℂ) 0 0 B\n\n/-- Bhunia, Damase and Khare, arXiv:2501.03638v2, Question 7.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (A : Matrix (Fin n) (Fin n) ℂ),\n    (BhuniaSchurRadius74.numericalRadius A = ‖A‖ ∧\n      ∀ m : ℕ, 0 < m →\n        BhuniaSchurRadius74.numericalRadius (BhuniaSchurRadius74.schurPower A m) =\n          BhuniaSchurRadius74.numericalRadius A ^ m) ↔\n    (A = 0 ∨ BhuniaSchurRadius74.HasWeightedBlock A ‖A‖)\n",
+    "state": "preparing",
+    "target_digest": "5ca29223d14eb9d5aa48ad0fa3015d867f188f152fe4ab1f3ab75995808ef2b7"
+  },
+  "target_id": "proposition"
+}
